@@ -93,14 +93,24 @@ export default function App() {
         setScrollProgress(Math.min(100, Math.max(0, progress)));
       }
 
-      const scrollPosition = window.scrollY + 140;
+      if (window.scrollY < 100) {
+        setActiveSection('about');
+        return;
+      }
+
+      let currentSection = 'about';
       for (let i = sectionIds.length - 1; i >= 0; i--) {
-        const el = document.getElementById(sectionIds[i]);
-        if (el && el.offsetTop <= scrollPosition) {
-          setActiveSection(sectionIds[i]);
+        const id = sectionIds[i];
+        const el =
+          id === 'roster'
+            ? document.getElementById('collaborations') || document.getElementById('roster')
+            : document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 140) {
+          currentSection = id;
           break;
         }
       }
+      setActiveSection(currentSection);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -589,6 +599,7 @@ ${formData.email}`;
                 <a
                   key={item.id}
                   href={`#${item.id}`}
+                  onClick={() => setActiveSection(item.id)}
                   className={`px-3.5 py-1.5 text-xs tracking-tight rounded-full transition-all duration-200 lowercase whitespace-nowrap ${
                     isActive
                       ? 'bg-[#1A110D] text-white shadow-xs font-semibold'
@@ -775,8 +786,8 @@ ${formData.email}`;
                         className="w-full h-full object-cover object-[center_18%] group-hover:scale-[1.03] transition-transform duration-500"
                         onError={(e) => {
                           const target = e.currentTarget as HTMLImageElement;
-                          if (target.src !== '/src/assets/images/cathy_mae_zamora_portrait.jpg') {
-                            target.src = '/src/assets/images/cathy_mae_zamora_portrait.jpg';
+                          if (!target.src.includes('/assets/images/cathy_mae_zamora_portrait.jpg')) {
+                            target.src = '/assets/images/cathy_mae_zamora_portrait.jpg';
                           }
                         }}
                         referrerPolicy="no-referrer"
@@ -993,8 +1004,8 @@ ${formData.email}`;
                       className="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover object-[center_18%] border-2 border-[#EF516F] p-1 bg-white shadow-md hover:scale-[1.03] transition-transform duration-300"
                       onError={(e) => {
                         const target = e.currentTarget as HTMLImageElement;
-                        if (target.src !== '/src/assets/images/cathy_mae_zamora_portrait.jpg') {
-                          target.src = '/src/assets/images/cathy_mae_zamora_portrait.jpg';
+                        if (!target.src.includes('/assets/images/cathy_mae_zamora_portrait.jpg')) {
+                          target.src = '/assets/images/cathy_mae_zamora_portrait.jpg';
                         }
                       }}
                       referrerPolicy="no-referrer"
@@ -1042,7 +1053,7 @@ ${formData.email}`;
                   <img
                     src="/assets/aistudio/Benedick_B._00d68309.jpeg"
                     alt="Benedick B."
-                    className="w-24 h-24 rounded-full object-cover border-2 border-[#9EC8ED]/50 p-1 bg-white shadow-md group-hover:scale-[1.03] transition-transform duration-300"
+                    className="w-24 h-24 rounded-full object-cover object-top border-2 border-[#9EC8ED]/50 p-1 bg-white shadow-md group-hover:scale-[1.03] transition-transform duration-300"
                   />
                 </div>
                 <h4 className="text-lg font-extrabold text-[#1A110D] font-heading tracking-tight">
@@ -1057,9 +1068,9 @@ ${formData.email}`;
               <div className="card-lift bg-white border border-[rgba(26,17,13,0.12)] p-6 rounded-[20px] hover:border-[#9EC8ED] text-center group flex flex-col items-center justify-start hover:shadow-[0_12px_28px_rgba(158,200,237,0.25)]">
                 <div className="relative w-24 h-24 mb-4">
                   <img
-                    src="/src/assets/images/jean_t_financial_management.jpg"
+                    src="/assets/images/jean_t_financial_management.jpg"
                     alt="Jean T."
-                    className="w-24 h-24 rounded-full object-cover border-2 border-[#9EC8ED]/50 p-1 bg-white shadow-md group-hover:scale-[1.03] transition-transform duration-300"
+                    className="w-24 h-24 rounded-full object-cover object-top border-2 border-[#9EC8ED]/50 p-1 bg-white shadow-md group-hover:scale-[1.03] transition-transform duration-300"
                     referrerPolicy="no-referrer"
                   />
                 </div>
@@ -1077,7 +1088,7 @@ ${formData.email}`;
                   <img
                     src="/assets/aistudio/Joemari_M._5b25b8ba.jpeg"
                     alt="Joemari M."
-                    className="w-24 h-24 rounded-full object-cover border-2 border-[#9EC8ED]/50 p-1 bg-white shadow-md group-hover:scale-[1.03] transition-transform duration-300"
+                    className="w-24 h-24 rounded-full object-cover object-[center_20%] border-2 border-[#9EC8ED]/50 p-1 bg-white shadow-md group-hover:scale-[1.03] transition-transform duration-300"
                   />
                 </div>
                 <h4 className="text-lg font-extrabold text-[#1A110D] font-heading tracking-tight">
@@ -1092,9 +1103,9 @@ ${formData.email}`;
               <div className="card-lift bg-white border border-[rgba(26,17,13,0.12)] p-6 rounded-[20px] hover:border-[#9EC8ED] text-center group flex flex-col items-center justify-start hover:shadow-[0_12px_28px_rgba(158,200,237,0.25)]">
                 <div className="relative w-24 h-24 mb-4">
                   <img
-                    src="/src/assets/images/sofia_s_bsed.jpg"
+                    src="/assets/images/sofia_s_bsed.jpg"
                     alt="Sofia S."
-                    className="w-24 h-24 rounded-full object-cover border-2 border-[#9EC8ED]/50 p-1 bg-white shadow-md group-hover:scale-[1.03] transition-transform duration-300"
+                    className="w-24 h-24 rounded-full object-cover object-top border-2 border-[#9EC8ED]/50 p-1 bg-white shadow-md group-hover:scale-[1.03] transition-transform duration-300"
                     referrerPolicy="no-referrer"
                   />
                 </div>
