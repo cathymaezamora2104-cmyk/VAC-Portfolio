@@ -7,6 +7,7 @@ import {
   MessageSquare,
   Mail,
   Linkedin,
+  Instagram,
   CheckCircle2,
   Sparkles,
   ShieldCheck,
@@ -197,13 +198,29 @@ const reviewsData: ReviewItem[] = [
     highlightMetric: 'Highest-Paying Whitelisting Deal',
     screenshot: '/assets/aistudio/image_931c7d7f.png',
     sourceUrl: 'https://x.com/jaclynforero/status/2063975329786384488?a=Uezv-_SucNkcLh_Y5dM&s=20'
+  },
+  {
+    id: 'krystal-conner',
+    name: 'Dr. Krystal Conner, PharmD',
+    role: 'Executive Coach & Business Owner · @drkrystalconner',
+    category: 'founder',
+    platform: 'chat',
+    platformLabel: 'Direct Client Message',
+    avatar: '/assets/aistudio/Krystal_ee61201e.jpg',
+    quote:
+      "I really enjoyed working with Cathy! One of the things I appreciated most about her was that she genuinely wanted to do a great job. She's organized, pays attention to the details, and takes pride in the quality of her work. She's also very open to feedback and willing to learn and adjust, which I really valued. As a business owner, having someone who is dependable, easy to work with, and genuinely wants to make your job easier means a lot. Cathy was a wonderful addition to my business, and I'm happy to recommend her!",
+    date: 'Nov 11, 2026 · Verified WhatsApp Review',
+    rating: 5,
+    highlightMetric: 'Dependable Business Support',
+    screenshot: '/assets/aistudio/image_c8bbd140.png',
+    sourceUrl: 'https://www.instagram.com/drkrystalconner/'
   }
 ];
 
 export const ReviewsBentoSection: React.FC = () => {
   const [viewMode, setViewMode] = useState<'marquee' | 'grid'>('marquee');
   const [selectedFilter, setSelectedFilter] = useState<'all' | 'ugc' | 'founder' | 'agency'>('all');
-  const [lightboxImage, setLightboxImage] = useState<{ src: string; title: string; sourceUrl?: string } | null>(null);
+  const [lightboxImage, setLightboxImage] = useState<{ src: string; title: string; sourceUrl?: string; sourceLabel?: string } | null>(null);
   const [activeJaclynScreenshot, setActiveJaclynScreenshot] = useState(0);
 
   const filteredReviews = reviewsData.filter((r) => {
@@ -897,6 +914,78 @@ export const ReviewsBentoSection: React.FC = () => {
     </div>
   );
 
+  const renderKrystalConnerCard = (keyPrefix = 'krystal') => (
+    <div
+      key={`${keyPrefix}-krystal`}
+      className="bento-card flex flex-col justify-between group relative overflow-hidden border border-[rgba(0,0,0,0.08)] bg-white"
+    >
+      <div>
+        <div className="flex items-start justify-between gap-4 mb-4">
+          <div className="flex items-center gap-3">
+            <img
+              src="/assets/aistudio/Krystal_ee61201e.jpg"
+              alt="Dr. Krystal Conner, PharmD"
+              className="w-11 h-11 rounded-full object-cover object-[center_15%] ring-2 ring-[#EF516F]/30 shadow-sm shrink-0"
+            />
+            <div>
+              <div className="flex items-center gap-1">
+                <h3 className="text-base font-extrabold text-[#1A110D] font-heading tracking-tight">
+                  Krystal Conner, PharmD
+                </h3>
+                <CheckCircle2 className="w-3.5 h-3.5 fill-blue-500 text-white shrink-0" />
+              </div>
+              <p className="text-xs text-[#4A3B35]">Business Owner &amp; Coach · @drkrystalconner</p>
+            </div>
+          </div>
+
+          <a
+            href="https://www.instagram.com/drkrystalconner/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#EF516F]/10 hover:bg-[#EF516F] text-[#EF516F] hover:text-white text-[10px] font-semibold transition-colors shrink-0"
+            title="Visit @drkrystalconner on Instagram"
+          >
+            <Instagram className="w-3.5 h-3.5" />
+            <ExternalLink className="w-3 h-3" />
+          </a>
+        </div>
+
+        <div className="flex items-center gap-1 mb-3">
+          {[...Array(5)].map((_, i) => (
+            <Star key={i} className="w-3.5 h-3.5 fill-[#EF516F] text-[#EF516F]" />
+          ))}
+          <span className="text-[11px] font-bold text-[#1A110D] ml-1.5">Dependable Business Support</span>
+        </div>
+
+        <blockquote className="text-xs sm:text-sm text-[#4A3B35] leading-relaxed mb-4">
+          “I really enjoyed working with Cathy! One of the things I appreciated most about her was that she genuinely wanted to do a great job. She’s organized, pays attention to the details, and takes pride in the quality of her work. <strong className="font-semibold text-[#EF516F]">As a business owner, having someone who is dependable, easy to work with, and genuinely wants to make your job easier means a lot.</strong> Cathy was a wonderful addition to my business, and I’m happy to recommend her!”
+        </blockquote>
+      </div>
+
+      <div
+        className="relative rounded-xl overflow-hidden border border-black/10 bg-[#F5F0ED] group/img cursor-pointer"
+        onClick={() =>
+          setLightboxImage({
+            src: '/assets/aistudio/image_c8bbd140.png',
+            title: 'Krystal Conner, PharmD (@drkrystalconner) - Verified Client Message',
+            sourceUrl: 'https://www.instagram.com/drkrystalconner/',
+            sourceLabel: 'Visit @drkrystalconner on IG'
+          })
+        }
+      >
+        <img
+          src="/assets/aistudio/image_c8bbd140.png"
+          alt="Dr. Krystal Conner verified client message review screenshot"
+          className="w-full h-32 object-contain bg-white transition-transform duration-300 group-hover/img:scale-[1.02]"
+        />
+        <div className="absolute inset-0 bg-black/30 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center gap-1.5 text-white text-xs font-semibold backdrop-blur-[1px]">
+          <ZoomIn className="w-4 h-4" />
+          <span>View Proof</span>
+        </div>
+      </div>
+    </div>
+  );
+
   const renderFeatureCard = (keyPrefix = 'feature') => (
     <div
       key={`${keyPrefix}-feature`}
@@ -1009,7 +1098,7 @@ export const ReviewsBentoSection: React.FC = () => {
             <span className="text-[11px] text-[#4A3B35] font-light italic">
               {viewMode === 'marquee'
                 ? '• Hover feed to pause scrolling · Click any receipt to inspect'
-                : '• All 10 Verified Reviews & Endorsements'}
+                : '• All 11 Verified Reviews & Endorsements'}
             </span>
           </div>
 
@@ -1017,7 +1106,7 @@ export const ReviewsBentoSection: React.FC = () => {
           {viewMode === 'grid' && (
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2 animate-in fade-in duration-200">
               {[
-                { id: 'all', label: 'All Reviews (10)' },
+                { id: 'all', label: 'All Reviews (11)' },
                 { id: 'ugc', label: 'UGC & Creators' },
                 { id: 'founder', label: 'Founders & Execs' },
                 { id: 'agency', label: 'Agencies' }
@@ -1078,9 +1167,11 @@ export const ReviewsBentoSection: React.FC = () => {
               {/* COLUMN 3: Upward Continuous Track */}
               <div className="reviews-track hidden lg:flex">
                 {[
+                  renderKrystalConnerCard('c3-a'),
                   renderJessicaMillisCard('c3-a'),
                   renderAngeleneCard('c3-a'),
                   renderFeatureCard('c3-a'),
+                  renderKrystalConnerCard('c3-b'),
                   renderJessicaMillisCard('c3-b'),
                   renderAngeleneCard('c3-b'),
                   renderFeatureCard('c3-b')
@@ -1094,6 +1185,7 @@ export const ReviewsBentoSection: React.FC = () => {
         {/* MODE 2: STATIC FULL BENTO GRID VIEW */}
         {viewMode === 'grid' && (
           <div className="bento-grid-container animate-in fade-in duration-300">
+            {(selectedFilter === 'all' || selectedFilter === 'founder') && renderKrystalConnerCard('grid')}
             {(selectedFilter === 'all' || selectedFilter === 'ugc') && renderJenWolfenbargerCard('grid')}
             {(selectedFilter === 'all' || selectedFilter === 'ugc') && renderJaclynWhitelistingCard('grid')}
             {(selectedFilter === 'all' || selectedFilter === 'ugc') && renderJaclynCard('grid')}
@@ -1156,7 +1248,7 @@ export const ReviewsBentoSection: React.FC = () => {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1A110D] hover:bg-[#EF516F] text-white text-xs font-semibold transition-colors"
                 >
-                  <span>View Original Post</span>
+                  <span>{lightboxImage.sourceLabel || 'View Original Post'}</span>
                   <ExternalLink className="w-3 h-3" />
                 </a>
               )}
