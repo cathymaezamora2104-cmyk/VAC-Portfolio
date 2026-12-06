@@ -27,6 +27,7 @@ interface ReviewItem {
   highlightMetric?: string;
   screenshot: string;
   screenshots?: { src: string; caption: string }[];
+  sourceUrl?: string;
   accentColor?: string;
 }
 
@@ -164,13 +165,45 @@ const reviewsData: ReviewItem[] = [
     rating: 5,
     highlightMetric: 'Global Operations Trust',
     screenshot: '/assets/aistudio/Michael_Stockin_6df3fbf9.png'
+  },
+  {
+    id: 'jen-wolfenbarger',
+    name: 'Jen Wolfenbarger',
+    role: 'Gen X UGC Creator · @JenUGCGenX',
+    category: 'ugc',
+    platform: 'x',
+    platformLabel: 'X (Twitter) Verified',
+    avatar: '/assets/aistudio/jen_wolfenbarger_d404f0b4.jpg',
+    quote:
+      'I was accepted to 2 Cohley briefs within 10 minutes of each other. @cathyzamora_ is my secret weapon 💪 If you are looking for a VA, she is such a great support to my business.',
+    date: 'Nov 11, 2026 · 612 Views',
+    rating: 5,
+    highlightMetric: '2 Cohley Briefs in 10 Mins',
+    screenshot: '/assets/aistudio/image_8c11917d.png',
+    sourceUrl: 'https://x.com/JenUGCGenX/status/2120243151298314726?a=UI9kbmS-OUP36ntKCHE&s=20'
+  },
+  {
+    id: 'jaclyn-forero-whitelisting',
+    name: 'Jaclyn Forero',
+    role: 'UGC + Creative Strategy · @jaclynforero',
+    category: 'ugc',
+    platform: 'x',
+    platformLabel: 'X (Twitter) Verified',
+    avatar: '/assets/aistudio/jaclyn_forero_05bb126a.jpg',
+    quote:
+      'Landed my highest paying deal for 1 video with whitelisting. Credit goes to my VA for her fabulous email pitching and negotiating my rates so I don’t have to.',
+    date: 'Jun 8, 2026 · 1,205 Views',
+    rating: 5,
+    highlightMetric: 'Highest-Paying Whitelisting Deal',
+    screenshot: '/assets/aistudio/image_931c7d7f.png',
+    sourceUrl: 'https://x.com/jaclynforero/status/2063975329786384488?a=Uezv-_SucNkcLh_Y5dM&s=20'
   }
 ];
 
 export const ReviewsBentoSection: React.FC = () => {
   const [viewMode, setViewMode] = useState<'marquee' | 'grid'>('marquee');
   const [selectedFilter, setSelectedFilter] = useState<'all' | 'ugc' | 'founder' | 'agency'>('all');
-  const [lightboxImage, setLightboxImage] = useState<{ src: string; title: string } | null>(null);
+  const [lightboxImage, setLightboxImage] = useState<{ src: string; title: string; sourceUrl?: string } | null>(null);
   const [activeJaclynScreenshot, setActiveJaclynScreenshot] = useState(0);
 
   const filteredReviews = reviewsData.filter((r) => {
@@ -722,6 +755,148 @@ export const ReviewsBentoSection: React.FC = () => {
     </div>
   );
 
+  const renderJenWolfenbargerCard = (keyPrefix = 'jen') => (
+    <div
+      key={`${keyPrefix}-jen`}
+      className="bento-card flex flex-col justify-between group relative overflow-hidden border border-[rgba(0,0,0,0.08)] bg-white"
+    >
+      <div>
+        <div className="flex items-start justify-between gap-4 mb-4">
+          <div className="flex items-center gap-3">
+            <img
+              src="/assets/aistudio/jen_wolfenbarger_d404f0b4.jpg"
+              alt="Jen Wolfenbarger"
+              className="w-11 h-11 rounded-full object-cover object-top ring-2 ring-[#EF516F]/30 shadow-sm shrink-0"
+            />
+            <div>
+              <div className="flex items-center gap-1">
+                <h3 className="text-base font-extrabold text-[#1A110D] font-heading tracking-tight">
+                  Jen UGC Creator
+                </h3>
+                <CheckCircle2 className="w-3.5 h-3.5 fill-blue-500 text-white shrink-0" />
+              </div>
+              <p className="text-xs text-[#4A3B35]">Gen X UGC Creator · @JenUGCGenX</p>
+            </div>
+          </div>
+
+          <a
+            href="https://x.com/JenUGCGenX/status/2120243151298314726?a=UI9kbmS-OUP36ntKCHE&s=20"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#1A110D]/5 hover:bg-[#1A110D] text-[#1A110D] hover:text-white text-[10px] font-semibold transition-colors shrink-0"
+            title="View original post on X"
+          >
+            {renderPlatformIcon('x')}
+            <ExternalLink className="w-3 h-3" />
+          </a>
+        </div>
+
+        <div className="flex items-center gap-1 mb-3">
+          {[...Array(5)].map((_, i) => (
+            <Star key={i} className="w-3.5 h-3.5 fill-[#EF516F] text-[#EF516F]" />
+          ))}
+          <span className="text-[11px] font-bold text-[#1A110D] ml-1.5">2 Cohley Briefs in 10 Mins</span>
+        </div>
+
+        <blockquote className="text-xs sm:text-sm text-[#4A3B35] leading-relaxed mb-4">
+          “I was accepted to 2 Cohley briefs within 10 minutes of each other. <strong className="font-semibold text-[#EF516F]">@cathyzamora_ is my secret weapon 💪</strong> If you are looking for a VA, she is such a great support to my business.”
+        </blockquote>
+      </div>
+
+      <div
+        className="relative rounded-xl overflow-hidden border border-black/10 bg-[#F5F0ED] group/img cursor-pointer"
+        onClick={() =>
+          setLightboxImage({
+            src: '/assets/aistudio/image_8c11917d.png',
+            title: 'Jen UGC Creator (@JenUGCGenX) - Verified X Post',
+            sourceUrl: 'https://x.com/JenUGCGenX/status/2120243151298314726?a=UI9kbmS-OUP36ntKCHE&s=20'
+          })
+        }
+      >
+        <img
+          src="/assets/aistudio/image_8c11917d.png"
+          alt="Jen UGC Creator verified X review screenshot"
+          className="w-full h-36 object-cover object-top bg-white transition-transform duration-300 group-hover/img:scale-[1.02]"
+        />
+        <div className="absolute inset-0 bg-black/30 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center gap-1.5 text-white text-xs font-semibold backdrop-blur-[1px]">
+          <ZoomIn className="w-4 h-4" />
+          <span>View Proof</span>
+        </div>
+      </div>
+    </div>
+  );
+
+  const renderJaclynWhitelistingCard = (keyPrefix = 'jaclyn-whitelist') => (
+    <div
+      key={`${keyPrefix}-jaclyn-whitelist`}
+      className="bento-card flex flex-col justify-between group relative overflow-hidden border border-[rgba(0,0,0,0.08)] bg-white"
+    >
+      <div>
+        <div className="flex items-start justify-between gap-4 mb-4">
+          <div className="flex items-center gap-3">
+            <img
+              src="/assets/aistudio/jaclyn_forero_05bb126a.jpg"
+              alt="Jaclyn Forero"
+              className="w-11 h-11 rounded-full object-cover ring-2 ring-[#EF516F]/30 shadow-sm shrink-0"
+            />
+            <div>
+              <div className="flex items-center gap-1">
+                <h3 className="text-base font-extrabold text-[#1A110D] font-heading tracking-tight">
+                  Jaclyn Forero
+                </h3>
+                <CheckCircle2 className="w-3.5 h-3.5 fill-blue-500 text-white shrink-0" />
+              </div>
+              <p className="text-xs text-[#4A3B35]">UGC + Creative Strategy · @jaclynforero</p>
+            </div>
+          </div>
+
+          <a
+            href="https://x.com/jaclynforero/status/2063975329786384488?a=Uezv-_SucNkcLh_Y5dM&s=20"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#1A110D]/5 hover:bg-[#1A110D] text-[#1A110D] hover:text-white text-[10px] font-semibold transition-colors shrink-0"
+            title="View original post on X"
+          >
+            {renderPlatformIcon('x')}
+            <ExternalLink className="w-3 h-3" />
+          </a>
+        </div>
+
+        <div className="flex items-center gap-1 mb-3">
+          {[...Array(5)].map((_, i) => (
+            <Star key={i} className="w-3.5 h-3.5 fill-[#EF516F] text-[#EF516F]" />
+          ))}
+          <span className="text-[11px] font-bold text-[#1A110D] ml-1.5">Highest-Paying Deal</span>
+        </div>
+
+        <blockquote className="text-xs sm:text-sm text-[#4A3B35] leading-relaxed mb-4">
+          “Landed my <strong className="font-semibold text-[#EF516F]">highest paying deal for 1 video with whitelisting</strong>. Credit goes to my VA for her fabulous email pitching and negotiating my rates so I don’t have to.”
+        </blockquote>
+      </div>
+
+      <div
+        className="relative rounded-xl overflow-hidden border border-black/10 bg-[#F5F0ED] group/img cursor-pointer"
+        onClick={() =>
+          setLightboxImage({
+            src: '/assets/aistudio/image_931c7d7f.png',
+            title: 'Jaclyn Forero (@jaclynforero) - Highest-Paying Whitelisting Deal',
+            sourceUrl: 'https://x.com/jaclynforero/status/2063975329786384488?a=Uezv-_SucNkcLh_Y5dM&s=20'
+          })
+        }
+      >
+        <img
+          src="/assets/aistudio/image_931c7d7f.png"
+          alt="Jaclyn Forero highest paying whitelisting deal tweet screenshot"
+          className="w-full h-32 object-contain bg-white transition-transform duration-300 group-hover/img:scale-[1.02]"
+        />
+        <div className="absolute inset-0 bg-black/30 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center gap-1.5 text-white text-xs font-semibold backdrop-blur-[1px]">
+          <ZoomIn className="w-4 h-4" />
+          <span>View Proof</span>
+        </div>
+      </div>
+    </div>
+  );
+
   const renderFeatureCard = (keyPrefix = 'feature') => (
     <div
       key={`${keyPrefix}-feature`}
@@ -834,7 +1009,7 @@ export const ReviewsBentoSection: React.FC = () => {
             <span className="text-[11px] text-[#4A3B35] font-light italic">
               {viewMode === 'marquee'
                 ? '• Hover feed to pause scrolling · Click any receipt to inspect'
-                : '• All 8 Verified Reviews & Endorsements'}
+                : '• All 10 Verified Reviews & Endorsements'}
             </span>
           </div>
 
@@ -842,7 +1017,7 @@ export const ReviewsBentoSection: React.FC = () => {
           {viewMode === 'grid' && (
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2 animate-in fade-in duration-200">
               {[
-                { id: 'all', label: 'All Reviews (8)' },
+                { id: 'all', label: 'All Reviews (10)' },
                 { id: 'ugc', label: 'UGC & Creators' },
                 { id: 'founder', label: 'Founders & Execs' },
                 { id: 'agency', label: 'Agencies' }
@@ -875,9 +1050,11 @@ export const ReviewsBentoSection: React.FC = () => {
               {/* COLUMN 1: Upward Continuous Track */}
               <div className="reviews-track">
                 {[
+                  renderJenWolfenbargerCard('c1-a'),
                   renderJaclynCard('c1-a'),
                   renderPinkShellCard('c1-a'),
                   renderMattiasJohannaCard('c1-a'),
+                  renderJenWolfenbargerCard('c1-b'),
                   renderJaclynCard('c1-b'),
                   renderPinkShellCard('c1-b'),
                   renderMattiasJohannaCard('c1-b')
@@ -887,9 +1064,11 @@ export const ReviewsBentoSection: React.FC = () => {
               {/* COLUMN 2: Upward Continuous Track (Staggered Speed for organic flow) */}
               <div className="reviews-track-slow hidden md:flex">
                 {[
+                  renderJaclynWhitelistingCard('c2-a'),
                   renderSamuelCard('c2-a'),
                   renderJanAvilaCard('c2-a'),
                   renderMichaelStockinCard('c2-a'),
+                  renderJaclynWhitelistingCard('c2-b'),
                   renderSamuelCard('c2-b'),
                   renderJanAvilaCard('c2-b'),
                   renderMichaelStockinCard('c2-b')
@@ -915,6 +1094,8 @@ export const ReviewsBentoSection: React.FC = () => {
         {/* MODE 2: STATIC FULL BENTO GRID VIEW */}
         {viewMode === 'grid' && (
           <div className="bento-grid-container animate-in fade-in duration-300">
+            {(selectedFilter === 'all' || selectedFilter === 'ugc') && renderJenWolfenbargerCard('grid')}
+            {(selectedFilter === 'all' || selectedFilter === 'ugc') && renderJaclynWhitelistingCard('grid')}
             {(selectedFilter === 'all' || selectedFilter === 'ugc') && renderJaclynCard('grid')}
             {(selectedFilter === 'all' || selectedFilter === 'founder') && renderSamuelCard('grid')}
             {(selectedFilter === 'all' || selectedFilter === 'agency') && renderPinkShellCard('grid')}
@@ -964,10 +1145,21 @@ export const ReviewsBentoSection: React.FC = () => {
               />
             </div>
 
-            <div className="pt-3 text-center">
+            <div className="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3 text-center">
               <span className="text-xs text-[#4A3B35]">
                 Verified client screenshot receipt · All rights reserved to respective creators &amp; Virtually Ask Cath
               </span>
+              {lightboxImage.sourceUrl && (
+                <a
+                  href={lightboxImage.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1A110D] hover:bg-[#EF516F] text-white text-xs font-semibold transition-colors"
+                >
+                  <span>View Original Post</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              )}
             </div>
           </div>
         </div>
