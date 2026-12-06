@@ -766,6 +766,18 @@ ${formData.email}`;
                     </svg>
                     <span>x.com</span>
                   </a>
+
+                  {/* Instagram */}
+                  <a
+                    href="https://www.instagram.com/virtuallyaskcath.ugc/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[rgba(26,17,13,0.12)] hover:border-[#E1306C] hover:bg-[#E1306C]/5 text-[#1A110D] hover:text-[#E1306C] text-xs font-medium transition-all duration-200 shadow-2xs group"
+                    title="Follow @virtuallyaskcath.ugc on Instagram"
+                  >
+                    <Instagram className="w-3.5 h-3.5 text-[#E1306C]" />
+                    <span>instagram</span>
+                  </a>
                 </div>
               </div>
 
@@ -2375,6 +2387,18 @@ ${formData.email}`;
                   <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
                 </svg>
                 <span>x.com</span>
+              </a>
+
+              {/* Instagram */}
+              <a
+                href="https://www.instagram.com/virtuallyaskcath.ugc/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-[#E1306C] hover:text-white border border-white/20 text-[#F5F0ED] text-xs font-medium transition-all duration-300 group shadow-sm"
+                title="Follow @virtuallyaskcath.ugc on Instagram"
+              >
+                <Instagram className="w-3.5 h-3.5 text-[#EF516F] group-hover:text-white transition-colors" />
+                <span>instagram</span>
               </a>
             </div>
 
