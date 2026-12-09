@@ -244,13 +244,13 @@ ${formData.email}`;
   const generateProposalEmailUrl = () => {
     const subject = encodeURIComponent(`New Creator Proposal: ${formData.name || 'Creator'} ($${calculatedRate}/mo Retainer)`);
     const body = encodeURIComponent(generateProposalText());
-    return `mailto:cathymaezamora2104@gmail.com?subject=${subject}&body=${body}`;
+    return `mailto:cath@virtuallyaskcath.net?subject=${subject}&body=${body}`;
   };
 
   const generateGmailWebUrl = () => {
     const subject = encodeURIComponent(`New Creator Proposal: ${formData.name || 'Creator'} ($${calculatedRate}/mo Retainer)`);
     const body = encodeURIComponent(generateProposalText());
-    return `https://mail.google.com/mail/?view=cm&fs=1&to=cathymaezamora2104@gmail.com&su=${subject}&body=${body}`;
+    return `https://mail.google.com/mail/?view=cm&fs=1&to=cath@virtuallyaskcath.net&su=${subject}&body=${body}`;
   };
 
   const handleCopyProposal = async () => {
@@ -272,8 +272,8 @@ ${formData.email}`;
     const proposalSummary = generateProposalText();
 
     try {
-      // 1. Direct AJAX delivery to cathymaezamora2104@gmail.com via FormSubmit endpoint
-      const formSubmitPromise = fetch('https://formsubmit.co/ajax/cathymaezamora2104@gmail.com', {
+      // 1. Direct AJAX delivery to cath@virtuallyaskcath.net via FormSubmit endpoint
+      const formSubmitPromise = fetch('https://formsubmit.co/ajax/cath@virtuallyaskcath.net', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -733,9 +733,9 @@ ${formData.email}`;
 
                   {/* Gmail Direct */}
                   <a
-                    href="mailto:cathymaezamora2104@gmail.com?subject=Inquiry%20from%20Virtually%20Ask%20Cath%20Portfolio"
+                    href="mailto:cath@virtuallyaskcath.net?subject=Inquiry%20from%20Virtually%20Ask%20Cath%20Portfolio"
                     className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[rgba(26,17,13,0.12)] hover:border-[#EF516F] hover:bg-[#EF516F]/5 text-[#1A110D] hover:text-[#EF516F] text-xs font-medium transition-all duration-200 shadow-2xs group"
-                    title="Send Email to cathymaezamora2104@gmail.com"
+                    title="Send Email to cath@virtuallyaskcath.net"
                   >
                     <Mail className="w-3.5 h-3.5 text-[#EF516F]" />
                     <span>gmail</span>
@@ -1759,7 +1759,7 @@ ${formData.email}`;
                       )}
                     </button>
                     <p className="text-[11px] text-center text-[#4A3B35]">
-                      No upfront billing · Directly delivered to cathymaezamora2104@gmail.com · 24-hr reply.
+                      No upfront billing · Directly delivered to cath@virtuallyaskcath.net · 24-hr reply.
                     </p>
                   </form>
                 ) : (
@@ -1781,7 +1781,7 @@ ${formData.email}`;
                     <div className="p-4 bg-[#F5F0ED] rounded-2xl border border-[rgba(26,17,13,0.08)] max-w-md mx-auto text-left text-xs space-y-2">
                       <div className="flex items-center justify-between pb-2 border-b border-[rgba(26,17,13,0.08)]">
                         <span className="text-[#4A3B35] font-medium">Delivered to:</span>
-                        <strong className="text-[#1A110D] font-mono-numbers">cathymaezamora2104@gmail.com</strong>
+                        <strong className="text-[#1A110D] font-mono-numbers">cath@virtuallyaskcath.net</strong>
                       </div>
                       <div className="flex items-center justify-between">
                         <span className="text-[#4A3B35]">Selected Package:</span>
@@ -1798,7 +1798,7 @@ ${formData.email}`;
                     </div>
 
                     <p className="text-xs text-[#4A3B35] leading-relaxed max-w-sm mx-auto">
-                      All your proposal specifications have been automatically delivered to <strong className="text-[#1A110D]">cathymaezamora2104@gmail.com</strong>! Cathy Mae Zamora personally reviews each creator brief and will reply to your email within 24 hours.
+                      All your proposal specifications have been automatically delivered to <strong className="text-[#1A110D]">cath@virtuallyaskcath.net</strong>! Cathy Mae Zamora personally reviews each creator brief and will reply to your email within 24 hours.
                     </p>
 
                     {/* Secondary Direct Actions (Web Gmail, Copy Details, Native Mail) */}
@@ -2346,7 +2346,7 @@ ${formData.email}`;
                 <span>book your discovery call</span>
               </a>
               <a
-                href="mailto:cathymaezamora2104@gmail.com"
+                href="mailto:cath@virtuallyaskcath.net"
                 className="btn-lift group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 text-xs font-bold lowercase tracking-wider text-white bg-white/10 hover:bg-[#9EC8ED] hover:text-[#1A110D] border border-white/20 transition-all duration-300 rounded-[20px]"
               >
                 <Mail className="w-4 h-4 text-[#9EC8ED] group-hover:text-[#1A110D] transition-colors" />
@@ -2362,9 +2362,9 @@ ${formData.email}`;
 
               {/* Gmail Direct */}
               <a
-                href="mailto:cathymaezamora2104@gmail.com?subject=Inquiry%20from%20Virtually%20Ask%20Cath%20Portfolio"
+                href="mailto:cath@virtuallyaskcath.net?subject=Inquiry%20from%20Virtually%20Ask%20Cath%20Portfolio"
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-[#EF516F] hover:text-white border border-white/20 text-[#F5F0ED] text-xs font-medium transition-all duration-300 group shadow-sm"
-                title="Email Cathy at cathymaezamora2104@gmail.com"
+                title="Email Cathy at cath@virtuallyaskcath.net"
               >
                 <Mail className="w-3.5 h-3.5 text-[#EF516F] group-hover:text-white transition-colors" />
                 <span>gmail</span>
