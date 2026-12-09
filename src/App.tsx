@@ -302,7 +302,7 @@ ${formData.email}`;
       const netlifyPromise = (async () => {
         try {
           const params = new URLSearchParams();
-          params.append('form-name', 'proposal-calculator');
+          params.append('form-name', 'contact');
           params.append('name', formData.name);
           params.append('email', formData.email);
           params.append('handle', formData.handle);
@@ -694,7 +694,7 @@ ${formData.email}`;
                 </h1>
 
                 <p className="font-editorial-italic font-semibold text-[#1A110D] text-base sm:text-lg mb-6 lowercase">
-                  “giving you the structural freedom to create, while your backend stays bulletproof.”
+                  “Strategic support for UGC creators, founders, and influencers. Because the human touch is the ultimate luxury, and real skills can't be automated.”
                 </p>
 
                 <p className="text-lg sm:text-xl text-[#4A3B35] leading-relaxed mb-8 max-w-2xl font-normal">
@@ -1648,7 +1648,14 @@ ${formData.email}`;
 
                 {/* Form to Lock In Rate */}
                 {!formSubmitted ? (
-                  <form onSubmit={handleLockInRate} className="space-y-4">
+                  <form
+                    name="contact"
+                    method="POST"
+                    data-netlify="true"
+                    onSubmit={handleLockInRate}
+                    className="space-y-4"
+                  >
+                    <input type="hidden" name="form-name" value="contact" />
                     <h4 className="text-base font-extrabold font-heading lowercase tracking-tight text-[#1A110D]">
                       lock in this rate with Cathy
                     </h4>
@@ -2327,7 +2334,7 @@ ${formData.email}`;
               ready to stop drowning in admin &amp; <span className="font-editorial-italic font-semibold text-[#EF516F]">scale your revenue?</span>
             </h2>
             <p className="text-sm sm:text-base text-[#F5F0ED]/85 max-w-xl mx-auto font-normal leading-relaxed mb-10">
-              Partner with Cathy Mae Zamora and VAC for high-impact boutique creator operations, contract defense, and predictable revenue scaling.
+              Partner with Cathy Mae Zamora and a team with real, vetted skills, because in an automated world, the human touch is the ultimate luxury.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto mb-10">
